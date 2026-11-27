@@ -612,6 +612,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../config/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../config/models/" class="md-nav__link">
         
   
@@ -1267,6 +1290,96 @@
   <a href="#unreleased" class="md-nav__link">
     <span class="md-ellipsis">
       Unreleased
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01751" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.175.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01750" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.175.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01740" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.174.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01732" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.173.2
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01731" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.173.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01730" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.173.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01720" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.172.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01711" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.171.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01710" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.171.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01706" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.170.6
     </span>
   </a>
   
@@ -5172,6 +5285,72 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">#</a></h1>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">#</a></h2>
+<h2 id="01751">0.175.1<a class="headerlink" href="#01751" title="Permanent link">#</a></h2>
+<ul>
+<li>Add <code>outputTps</code> to <code>turnUsage</code>, how fast the turn's model generated: the output tokens of its responses over the time they took, so clients can show the speed of the whole turn instead of the last response's (<code>messageOutputTps</code>). Each response weighs as long as it took, so short ones like tool calls barely sway it. Subagents' responses don't count, as their model may differ.</li>
+</ul>
+<h2 id="01750">0.175.0<a class="headerlink" href="#01750" title="Permanent link">#</a></h2>
+<ul>
+<li>Add a <code>turnUsage</code> content ending each turn, kept with the chat for reopened chats: its model, time, output and input tokens (subagents included) and cost when known.</li>
+<li>Update default models to <code>anthropic/claude-sonnet-5-5</code> (from <code>claude-sonnet-4-6</code>) and <code>openai/gpt-6.2-sol</code> (from <code>gpt-5.2</code>), both now listed by default.</li>
+<li>Enable hosted web search for Claude Sonnet 5.5, Haiku 5.5, Fable 5.2 and Mythos 5.2, which Anthropic lists as supporting the <code>web_search_20250305</code> tool ECA sends. #677</li>
+</ul>
+<h2 id="01740">0.174.0<a class="headerlink" href="#01740" title="Permanent link">#</a></h2>
+<ul>
+<li>Support rolling a chat back to a flag via <code>chat/rollback</code>: the flag is kept and only what came after it removed; <code>chat/truncated</code> then tells it in <code>afterContentId</code>.</li>
+<li>Fix approve &amp; remember not applying to parallel tool calls already asking or pending in the same response or a subagent.</li>
+<li>Fix Anthropic chats failing on every turn once they hold more than 20 images and one is over 2000 px: those images are sent as a note with their size.</li>
+</ul>
+<h2 id="01732">0.173.2<a class="headerlink" href="#01732" title="Permanent link">#</a></h2>
+<ul>
+<li>Fix the ChatGPT (OpenAI <code>pro</code>) login failing when retried: each attempt gets its own callback server, and the browser page tells whether the login actually worked.</li>
+<li>Report an OAuth callback port that can't be listened on (taken, or reserved by Windows) as a clear error, not an internal one; on Windows, listen on loopback only.</li>
+<li>Fix MCP OAuth on Windows opening the authorization URL cut at its first <code>&amp;</code>.</li>
+</ul>
+<h2 id="01731">0.173.1<a class="headerlink" href="#01731" title="Permanent link">#</a></h2>
+<ul>
+<li><code>baseConfigs</code> entries can be a file in a git repo, <code>{"git", "path", "ref"}</code>, fetched with the machine's git credentials (e.g. SSH keys), so no token is needed.</li>
+</ul>
+<h2 id="01730">0.173.0<a class="headerlink" href="#01730" title="Permanent link">#</a></h2>
+<ul>
+<li>Add <code>baseConfigs</code>: shared configs fetched from HTTPS URLs and merged right above defaults so users override them; cached as last-known-good, refreshed hourly.</li>
+<li>Clarify that subagents cannot see the parent chat and need relevant context in the <code>spawn_agent</code> task.</li>
+<li>Fix the remote server (web.eca.dev) logging a stack trace on every request and dropping the connection after each response.</li>
+<li>Serve the remote routes web.eca.dev calls for steering, flags, forks, background jobs and "Accept and remember", which answered 404.</li>
+<li>Fix a reopened chat showing its rejected tool calls as successful calls without their summary.</li>
+</ul>
+<h2 id="01720">0.172.0<a class="headerlink" href="#01720" title="Permanent link">#</a></h2>
+<ul>
+<li>Encourage models to combine nearby edits instead of splitting them unnecessarily.</li>
+<li>Bump the Codex compatibility version to 0.170.0 for ChatGPT subscription requests and model discovery.</li>
+<li>Add <code>gpt-6.2-astra</code> and <code>gpt-6.2-sol</code> support: built-in variants <code>low</code> to <code>max</code> (no <code>none</code>), Codex Lite/context fallbacks, web search and image generation.</li>
+<li>Add modular ECA: its features are now modules, which you can list, enable or disable, and extend with your own modules. #699</li>
+<li><code>/modules</code> lists them and enables or disables one for the session; <code>modules.&lt;id&gt;.enabled</code> does it in the config.</li>
+<li>Write your own in Clojure, run with SCI, loaded from <code>~/.config/eca/modules/</code>, <code>.eca/modules/</code>, plugins or the config.</li>
+<li>A module adds tools, tool servers, commands, protocol methods, prompt sections, skills, contexts, providers, LLM APIs and event handlers, and calls ECA through <code>eca.api</code>.</li>
+<li>Optional modules, off by default: <code>eca/repl</code> (<code>--repl</code>), <code>eca/remote</code> and <code>eca/otel</code>; <code>remote.enabled</code> and <code>otlp</code> still enable these two.</li>
+<li>New <code>eca-manage</code> skill, to change ECA itself, from its config to modules, following the docs at eca.dev.</li>
+<li>Add <code>toolCall.approval.insideWorkspace</code>: folders outside the workspace that file and shell tools treat as inside it, so your approval rules decide for them.</li>
+<li>Remove the <code>repoMap</code> context and <code>/repo-map-show</code>, deprecated since 0.59.0: <code>eca__directory_tree</code> replaces them.</li>
+<li>Fix a compaction blocked by a preCompact hook in the middle of a turn sending the user's message to the model again.</li>
+<li>Fix <code>initialize</code> failing when <code>initializationOptions</code> has a key with a slash, e.g. a module id in <code>modules</code>.</li>
+<li>Add AWS Bedrock to <code>/login</code> and to the providers list; it only had a login form.</li>
+<li>Fix <code>/login azure</code> saving no URL, and the Azure login form saving the Chat Completions API instead of the Responses API.</li>
+<li>Tell the code agent to run independent tool calls in parallel and dependent or potentially conflicting calls sequentially.</li>
+</ul>
+<h2 id="01711">0.171.1<a class="headerlink" href="#01711" title="Permanent link">#</a></h2>
+<ul>
+<li>Add <code>eca_version</code> to every hook's stdin payload, so hooks and plugins can adapt to the running ECA version. #697</li>
+<li>Fix tool calls with invalid JSON arguments ending the turn silently or as a connection error: the LLM now gets the error as the call's result and can retry.</li>
+<li>Fix <code>toolCallRejected</code> sending <code>reason</code> <code>user</code> for most rejections, and kebab-case for the rest: it now follows the protocol, with new <code>hookStopped</code> and <code>invalidArguments</code>.</li>
+</ul>
+<h2 id="01710">0.171.0<a class="headerlink" href="#01710" title="Permanent link">#</a></h2>
+<ul>
+<li>Send the chat id as <code>_meta.sessionId</code> on MCP <code>tools/call</code> requests, so MCP servers can keep per-chat state. #696</li>
+<li>Fix trust toggled while a subagent runs not applying to it, e.g. turning trust off left the subagent auto-accepting tool calls. #504</li>
+<li>Improve the <code>task</code> tool: plain integer <code>id</code> so servers rejecting type unions (e.g. Apple <code>fm serve</code>) work, and rules no longer make models redo work after a missed <code>start</code>. #693</li>
+</ul>
+<h2 id="01706">0.170.6<a class="headerlink" href="#01706" title="Permanent link">#</a></h2>
 <ul>
 <li>Remove the <code>task</code> tool's reminder to re-check the whole request when the last task is done; tasks are already verified on <code>complete</code>.</li>
 <li>Simplify the <code>code</code> agent's request-checking instructions: no literal reading of loose instructions, no final sweep, no handling of hypothetical edge cases.</li>
@@ -7500,7 +7679,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 8, 2026 02:11:42 UTC">November 8, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 27, 2026 18:14:45 UTC">November 27, 2026</span>
   </span>
 
     
